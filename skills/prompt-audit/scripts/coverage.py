@@ -9,7 +9,8 @@ COMMON = "plugins grants schedules runs dataControls sharing plan meter".split()
 BRIDGE = "overlap transfers routing outcomes".split()
 EFF = "chatHistory chatQuality localUsage runtime schedules runs plan meter overlap routing outcomes".split()
 MODES = {'chatgpt': CHAT+COMMON, 'codex': CODEX+COMMON,
-         'ecosystem': CHAT+CODEX+COMMON+BRIDGE, 'efficiency': EFF}
+         'ecosystem': CHAT+CODEX+COMMON+BRIDGE, 'workload': EFF,
+         'efficiency': ['localGuidance','nestedRules','skills','agents']}
 SOURCES = {
     'ui': set(CHAT+COMMON+BRIDGE+'runtime skills agents hooks mcp localSchedules cloudEnvironments cloudRules clients'.split()),
     'tool': set(CHAT+COMMON+BRIDGE+CODEX)-{'localUsage'},

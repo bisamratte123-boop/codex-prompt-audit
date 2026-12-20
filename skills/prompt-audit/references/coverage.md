@@ -2,6 +2,8 @@
 
 Run `python -I -B scripts/review.py plan <mode>` from a trusted installation for the exact criteria. Send one anonymous JSON object to `python -I -B scripts/review.py check <mode>` on stdin. The [review helper](../scripts/review.py) uses the original [mode definitions](../scripts/coverage.py). The v0.2 check command remains available for legacy count-only inputs. Never infer content review from a v0.2 inventory.
 
+The workload plan preserves the earlier cross-platform efficiency coverage. The efficiency plan now lists only local instruction layers. An inventory cannot establish behaviour. Neither plan authorises collecting data.
+
 ## Recording a review
 
 Use UTC at second precision, real observation time and one consistent unit per question. Collect one row per applicable area. For example, this fictional review covered all projects, a planned sample of their instructions and a blocked grants check. All omitted areas remain partial.

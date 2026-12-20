@@ -1,4 +1,4 @@
-"""Prompt Audit 0.4.0. Score declared evidence. No account calls or data writes."""
+"""Prompt Audit 0.5.0. Score declared evidence. No account calls or data writes."""
 import sys, json, re, runpy, hashlib
 from datetime import datetime, timezone
 from pathlib import Path
@@ -173,7 +173,7 @@ def evaluate(doc,mode):
                 r.setdefault("dependsOn",[]).append(parent)
     groups={s:[k for k in fields if results[k]["status"]==s] for s in
             ("verified","sampled","partial","awaiting","blocked","not_applicable")}
-    return {"version":"0.4.0","mode":mode,"kind":doc["kind"],"asOf":doc["asOf"],
+    return {"version":"0.5.0","mode":mode,"kind":doc["kind"],"asOf":doc["asOf"],
         "areas":len(fields),"omitted":[k for k in fields if k not in rows],"groups":groups,"areasDetail":results}
 
 def changes(old,new):

@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prompt-audit",
-  "version": "0.4.0",
-  "description": "Check project instructions for conflicts, stale references and unnecessary work. Broader reviews and usage comparisons are optional."
+  "version": "0.5.0",
+  "description": "Check which instructions cause extra work and compare changes at equal quality. Includes optional usage reviews."
 }

@@ -92,7 +92,8 @@ class Validation(unittest.TestCase):
         self.assertEqual(len(assess(d)['partial']),37)
         self.assertEqual(len(R['evaluate'](d,'deep')['omitted']),37)
     def test_task_grading(self):
-        self.assertEqual(S['grade'](['A']*10)['accepted'],3)
+        self.assertEqual(S['grade'](['A']*16)['accepted'],5)
+        self.assertEqual(S['grade'](list('BACBACBACBBCABCA'))['accepted'],16)
         with self.assertRaises(ValueError):S['grade'](['private'])
     def test_permitted_scope(self):
         d=doc()

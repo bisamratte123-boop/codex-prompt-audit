@@ -1,6 +1,6 @@
 # Prompt Audit for Codex
 
-**v0.4.0 · Stable** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.4.0.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
+**v0.5.0 · Stable** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
 
 Find conflicting instructions, stale commands and rules that make Codex repeat work. The default review checks one project, suggests up to three changes and leaves your files alone.
 
@@ -9,22 +9,22 @@ Find conflicting instructions, stale commands and rules that make Codex repeat w
 For a fresh installation, review the [skill files](skills/prompt-audit) and paste this into Codex.
 
 ```text
-Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.4.0/skills/prompt-audit
+Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.5.0/skills/prompt-audit
 ```
 
 Approve the download if prompted. Open a new chat in a project you control and enter `$prompt-audit project`. Restart Codex if the skill does not appear.
 
-**Upgrading an existing installation?** Back up any local edits outside the skill folders. [Download v0.4.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.4.0.zip) and replace only the existing `prompt-audit` folder with the one under `skills`. Keep one active copy. See [manual installation](#install-manually).
+**Upgrading an existing installation?** Back up any local edits outside the skill folders. [Download v0.5.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) and replace only the existing `prompt-audit` folder with the one under `skills`. Keep one active copy. See [manual installation](#install-manually).
 
-## What changed in v0.4.0
+## What changed in v0.5.0
 
-- The default review limits additional reading and asks for evidence before flagging repeated work.
-- Findings should include a verified line or heading and a way to check the proposed change.
-- The [net usage calculator](skills/prompt-audit/references/net.md) counts review, implementation and validation costs.
+- Run `$prompt-audit efficiency` to trace unnecessary lookups, ambiguous triggers and repeated work after delegation. See the [review method](skills/prompt-audit/references/efficiency.md).
+- Use `$prompt-audit workload` for the previous cross-platform review.
+- The [instruction comparison](skills/prompt-audit/references/net.md) checks matched conditions, quality and adoption costs before reporting savings.
 
 ## First-use benchmark
 
-The shipped skill matches the tested release candidate. In one controlled simulation, a user started with Astra Xhigh for every request. We applied proposed instruction changes and used Sol Medium on 18 of 20 requests. All four configurations passed 20/20.
+This historical study tested the v0.4.0 candidate. In one controlled simulation, a user started with Astra Xhigh for every request. We applied proposed instruction changes and used Sol Medium on 18 of 20 requests. All four configurations passed 20/20.
 
 Including setup, estimated standard credits fell from 73.70 to 31.14 (57.7% lower) while total tokens rose 33.5%. Model choice and cache reuse mattered most. At an equal 50% cache rate the estimated reduction was 34.6%. These numbers apply to this workload. Installing the skill alone does not change your settings.
 
@@ -81,14 +81,15 @@ Choose one mode for a specific question. You never need to run the whole list.
 | --- | --- |
 | `$prompt-audit codex` | Inspect selected Codex clients, tools, projects and cloud configuration. |
 | `$prompt-audit chatgpt` | Check accessible ChatGPT settings, projects, memory and apps. |
-| `$prompt-audit efficiency` | Investigate duplicated work across platforms. |
+| `$prompt-audit efficiency` | Trace extra work across personal and project rules. Add `global` for personal rules alone. |
+| `$prompt-audit workload` | Review duplicated work across platforms (formerly `efficiency`). |
 | `$prompt-audit ecosystem` | Compare workflows and handovers on both platforms. |
 | `$prompt-audit deep` | Assess evidence for up to 37 areas. Expect gaps. Coverage is separate from quality. |
 | `$prompt-audit changes` | Check for a usable local baseline first. Without one, stop. With one, focus on changed and unresolved evidence. |
 | `$prompt-audit test` | Exercise the decision logic on fictional inputs without querying accounts. |
 | `$prompt-audit performance` | Compare matched outcomes, acceptance, retries and costs using supplied observations. |
 
-For a first checkpoint, explicitly request a deep review and a private local save. Version 0.4.0 reads the existing v0.3.0 checkpoint format. Nothing runs on a schedule.
+For a first checkpoint, explicitly request a deep review and a private local save. Version 0.5.0 reads the existing v0.3.0 checkpoint format. Nothing runs on a schedule.
 
 ## Did a change save usage?
 
@@ -112,5 +113,6 @@ python -I -B skills/prompt-audit/scripts/review.py test test
 python -I -B tests/wide_test.py
 python -I -B tests/local_depth_test.py
 python -I -B tests/review_test.py
-node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs tests/net.test.cjs
+python -I -B tests/scope_test.py
+node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs tests/net.test.cjs tests/efficiency.test.cjs
 ```

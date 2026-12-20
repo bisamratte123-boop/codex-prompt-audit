@@ -9,7 +9,7 @@ Recheck version-sensitive recommendations against the linked sources. Check the 
 | GPT-6.1 Terra | Text-only work routed through a visual tool or an unnecessary chain of conversions | Compare on the original permitted visual. Check small labels, missed elements and safe control selection. Escalate ambiguity and high stakes. Do not remove accessibility or precision checks solely for cost. |
 | GPT-6 Luna | Trivial formatting repeatedly sent to a large model, or consequential ambiguous decisions entrusted to extraction alone | Use fixed schemas, missing values, duplicates and adversarial input. Check every field and escalate ambiguity. |
 
-When the model changes, recheck which failures still reproduce. Route only if the duplicate context and round trip are worth it. Reasoning effort and tool use are not interchangeable. Model recommendations are preferences, never enforceable guarantees.
+Treat explicit choices, including Persistent, separately from the preferred default. Never create a child only to emulate a cheaper model switch. When the model changes, recheck which failures still reproduce. Route only if the duplicate context and round trip are worth it. Reasoning effort and tool use are not interchangeable. Model recommendations are preferences, never enforceable guarantees.
 
 Writing checks. Keep support in the current conversation where possible. Avoid unsupported promises, unrequested cancellation and generic product copy. Adapt tone and language to the user.
 

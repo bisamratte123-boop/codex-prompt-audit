@@ -11,6 +11,9 @@ const units = {
   corrections: 'corrections',
   retries: 'retries',
   toolCalls: 'tool events',
+  repeatedEvents: 'events beyond first equivalent operation',
+  crossBranchRepeatedEvents: 'repeated events with a preceding equivalent operation on another branch',
+  serialCrossBranchRepeats: 'events following a completed equivalent operation on another branch',
   overlappingRepeatPairs: 'event pairs',
   overlappingRepeatEvents: 'distinct events',
   branches: 'branches',
@@ -53,7 +56,21 @@ function toolMetrics(events, complete) {
       }
     }
   }
-  return {toolCalls: events.length, overlappingRepeatPairs, overlappingRepeatEvents: participants.size};
+  // An overlap-only test misses the common case where a lead repeats a
+  // specialist's lookup after receiving the handoff. Count events once per
+  // measure. A repeated event can be legitimate (for example a safety gate).
+  const seen = new Map();
+  let repeatedEvents = 0, crossBranchRepeatedEvents = 0, serialCrossBranchRepeats = 0;
+  for (const {operation, branch, start, end} of [...events].sort((a,b) => a.start-b.start || a.end-b.end)) {
+    const earlier = seen.get(operation) || [];
+    if (earlier.length) repeatedEvents++;
+    if (earlier.some(prior => prior.branch !== branch)) crossBranchRepeatedEvents++;
+    if (earlier.some(prior => prior.branch !== branch && prior.end <= start)) serialCrossBranchRepeats++;
+    earlier.push({branch, end});
+    seen.set(operation, earlier);
+  }
+  return {toolCalls: events.length, repeatedEvents, crossBranchRepeatedEvents, serialCrossBranchRepeats,
+    overlappingRepeatPairs, overlappingRepeatEvents: participants.size};
 }
 function side(data) {
   if (!data || typeof data !== 'object') throw Error();
@@ -62,7 +79,8 @@ function side(data) {
   for (const key of Object.keys(units)) {
     metrics[key] = measure(key in toolValues ? toolValues[key] : data.metrics?.[key], counts.has(key));
   }
-  for (const key of ['toolCalls', 'overlappingRepeatPairs', 'overlappingRepeatEvents']) {
+  for (const key of ['toolCalls','repeatedEvents','crossBranchRepeatedEvents','serialCrossBranchRepeats',
+    'overlappingRepeatPairs','overlappingRepeatEvents']) {
     metrics[key] = toolValues[key] ?? null;
   }
   if (metrics.cachedInputTokens > metrics.inputTokens && metrics.inputTokens !== null && metrics.cachedInputTokens !== null) throw Error();

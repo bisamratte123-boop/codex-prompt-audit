@@ -1,4 +1,4 @@
 interface:
   display_name: "Prompt Audit"
-  short_description: "Find stale rules, conflicts and unnecessary work"
+  short_description: "Find repeated work across instructions and skills"
   default_prompt: "Use $prompt-audit for a quick review of this project's instructions."

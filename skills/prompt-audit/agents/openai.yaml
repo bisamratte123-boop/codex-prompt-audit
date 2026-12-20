@@ -1,4 +1,4 @@
 interface:
   display_name: "Prompt Audit"
-  short_description: "Audit Codex instructions, usage and work quality"
+  short_description: "Audit ChatGPT and Codex settings, usage and quality"
   default_prompt: "Use $prompt-audit to review this project's instructions and suggest evidence-backed improvements."

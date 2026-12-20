@@ -160,7 +160,23 @@ async function audit(home,windows){
       }catch{info.unreadable++;}finally{source?.destroy();}
     }
   }
-  return {coverage:info,windows:windows.map(w=>format(w,parents))};
+  return {coverage:info,windows:windows.map(w=>{
+    const out=format(w,parents);
+    out.reconciliation=reconcile(out,info);
+    return out;
+  })};
+}
+// The streams overlap. Compare only, never combine them into a cost.
+function reconcile(w,info){
+  const a=w.activity,r=a.responseRecords,c=a.recordsBeforeCompaction;
+  const incomplete=!!(info.unknownTail||info.skippedLinks||info.unreadable||info.malformed||
+    w.invalidCounters||w.cumulativeMismatches||a.snapshotDisagreements||a.invalid||
+    w.delayedAcrossSplit.matches||a.compactionEvents!==c.responses);
+  if(!r.responses||!w.calls)return {status:'unavailable',incomplete:true};
+  const residual=[r.responses-w.calls-c.responses,...['input','cached','output'].map(k=>r[k]-w[k]-c[k])];
+  const valid=residual.every(Number.isSafeInteger);
+  const status=!valid||residual.some(n=>n!==0)?'difference':incomplete?'partial':'balanced';
+  return {status,incomplete,residual:valid?residual:null};
 }
 function brief(r){
   return {coverage:r.coverage,legend:'rows: calls,uncached,cached,output. Activity overlaps: events,failed,next responses. Quality and billing unknown.',
@@ -174,10 +190,10 @@ function brief(r){
         compactions:a.compactionEvents,unassociated:pack(a.withoutPriorTool),repeats:w.repeatedSnapshots,recordDuplicates:a.duplicates,
         gaps:w.cumulativeMismatches,conflicts:a.snapshotDisagreements,invalid:w.invalidCounters+a.invalid,
         extraIdenticalShell:a.extraIdenticalExecutions,activity:Object.fromEntries(Object.entries(a.overlappingNextResponses).map(([k,v])=>[k,[v.events,v.failed,v.responses]])),
-        delayedAcrossSplit:w.delayedAcrossSplit,meters:[mark(w.meterFirst),mark(w.meterLast)]};
+        reconciliation:w.reconciliation,delayedAcrossSplit:w.delayedAcrossSplit,meters:[mark(w.meterFirst),mark(w.meterLast)]};
     })};
 }
-module.exports={audit,bins,brief};
+module.exports={audit,bins,brief,reconcile};
 if(require.main===module){
   (async()=>{
     const args=process.argv.slice(2),short=args[0]==='--brief';

@@ -20,6 +20,8 @@ Start with --brief before any date flags. Meter rows show used percent, minutes,
 
 ## Attribution
 
+Use `reconciliation` as a consistency check. Its residual is response records minus ordinary snapshots minus pre-compaction records, in order of count, total input including cache, cached input and output. Negative values mean more in the snapshot comparison. This differs from the uncached-input columns of the brief rows. A difference is unresolved until independently explained. Missing streams are unavailable. Partial means coverage or timing limits remain. Balanced means arithmetic agreement for observed counters only. None of these states establishes complete account coverage, causal attribution or billing. Avoid claiming exact savings when a comparison has unresolved gaps.
+
 When a split falls mid-turn, delayedAcrossSplit in the later interval counts candidate snapshot matches with an earlier record in the same thread using identical input, cache, output and total. Report the delay and use one time basis consistently. Verify reconciliation across the combined interval. Never silently shift an event to improve a result.
 
 Compare snapshot totals to activity.responseRecords independently. These are overlapping counters, never add them together. If their difference equals recordsBeforeCompaction across counts, inputs, cache and outputs with no invalid rows or disagreements, report ordinary calls and the separate compression records. Otherwise show both and label any gap. A missing record stream is unavailable, never zero cost. Use either consistent source for comparisons. The model breakdown is based on ordinary snapshots.

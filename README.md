@@ -1,130 +1,90 @@
 # Prompt Audit for Codex
 
-Find conflicting instructions, check which settings apply across ChatGPT and Codex, and see where your evidence is incomplete. Start with a single project. Broader reviews use only the tools and access available to you.
+**0.4.0 · Local release candidate** · [Commands](#commands) · [Privacy](#privacy) · [Verification](#verification)
 
-**New in v0.3.0** · Review 37 areas in depth, compare changes against a private local baseline, run offline tests and compare the cost of work that meets your quality requirements.
+Find conflicting instructions, broken commands and rules that make Codex repeat work. The default audit checks one project and suggests small edits. It never applies a fix.
 
-**[Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.3.0.zip)** · [Commands](#commands) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting)
+## When to use it
 
-## Install with one prompt
-
-For a new installation, copy this into **Codex** on desktop, in the CLI or in your IDE. It installs the skill for your user account.
-
-```text
-Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.3.0/skills/prompt-audit
-```
-
-Approve the download if prompted. Open a new chat in a project you control. If the skill is missing, restart Codex.
-
-**Upgrading?** Find the active copy first. Back up local changes outside the skills folders. Follow the [manual steps](#install-manually) to replace that copy with the complete new folder. Avoid merging old scripts into the new installation.
-
-## Try it
-
-Paste this into the new chat.
-
-```text
-$prompt-audit project
-```
-
-This checks project instructions, skill references and conflicting rules. It leaves files unchanged and skips your session history. Try it on a small project with an `AGENTS.md` file.
-
-> **Example finding**
-> `AGENTS.md:18` tells contributors to run `npm run check`. The project defines only `npm run lint` and `npm test`. Check whether both steps are required before replacing the missing command.
-
-## Commands
-
-### Six commands
-
-These original modes are available in every version.
-
-| Paste into Codex | What you get |
-| --- | --- |
-| `$prompt-audit project` | Review the current project or a folder you specify. |
-| `$prompt-audit global` | Check personal instructions, settings and model defaults. |
-| `$prompt-audit full` | Find conflicts between your global setup and the current project. |
-| `$prompt-audit usage` | Review recorded model calls, caching, subagents and tool activity across your own local profile. See [privacy](#privacy) first. |
-| `$prompt-audit verify` | Compare matched before-and-after results, quality checks and costs. Supply two comparable results or a change time. |
-| `$prompt-audit benchmark` | Prepare fictional test cases and score supplied answers. Ask separately for live runs, which use your model allowance. |
-
-### Cross-platform reviews
-
-| Paste into Codex | What you get |
-| --- | --- |
-| `$prompt-audit chatgpt` | Check accessible ChatGPT settings, projects, memory, apps and scheduled work. |
-| `$prompt-audit codex` | Review Codex projects, clients, cloud settings, extensions and usage. |
-| `$prompt-audit ecosystem` | Compare both platforms and check for duplicate work and gaps in handovers. |
-| `$prompt-audit efficiency` | Compare workload, retries, tools and outcomes across platforms. |
-
-### In-depth reviews and tests
-
-| Paste into Codex | What you get |
-| --- | --- |
-| `$prompt-audit deep` | Review all 37 areas and see which checks were verified, sampled, partial, awaiting evidence, blocked or inapplicable. |
-| `$prompt-audit changes` | Compare current evidence with your latest local baseline. Recheck unresolved issues. |
-| `$prompt-audit test` | Check the review logic on fictional examples without querying your accounts. |
-| `$prompt-audit performance` | Compare matched tasks using cost, acceptance, retries, rework and required checks. |
-
-For a first baseline, ask Codex to run `$prompt-audit deep` and save a private local checkpoint. Future comparisons are read-only unless you request another save. A coverage count tells you how much the audit could verify. It does not rate the health of your setup.
-
-Need a narrower check? Add a sentence after the command.
-
-```text
-$prompt-audit full
-Which instructions cause duplicate work? Keep every required safety and quality check. Show the smallest safe edits without applying them.
-```
-
-## Requirements
-
-- Codex with local skill support. This is a community skill.
-- The helper scripts use [Node.js](https://nodejs.org/) 22+ and [Python](https://www.python.org/) 3.11+. The release tests ran on Windows with Node.js 24 and Python 3.12. No third-party libraries are required.
-- Account checks depend on authorised read access through connected tools or signed-in interfaces. The skill cannot grant itself access.
-- Recent Git is optional for local revision history. You can supply an earlier snapshot instead.
+Try it when Codex repeats the same mistake, loads unrelated material, or starts following a stale rule. If your setup works and the instructions have not changed, skip the audit. Running it consumes model usage. The cost of the review can exceed the savings from a change.
 
 ## Install manually
 
-1. [Download v0.3.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.3.0.zip) and extract it.
-2. Open the extracted repository, then open `skills`. Copy the **entire** `prompt-audit` folder to **one** of the locations below.
-3. Make sure `SKILL.md` sits directly inside `prompt-audit`. Open a new Codex chat.
+Inspect the source and use a trusted archive. Extract it and copy the entire `skills/prompt-audit` folder to **one** of the following destinations. Keep `SKILL.md` directly inside `prompt-audit`.
 
-| Scope | Destination folder |
+| Scope | Destination |
 | --- | --- |
 | Windows user | `%USERPROFILE%\.agents\skills\prompt-audit` |
 | macOS or Linux user | `~/.agents/skills/prompt-audit` |
-| One project only | `.agents/skills/prompt-audit` inside the repository |
+| One project | `.agents/skills/prompt-audit` in the project |
 
-Create missing parent folders if needed. See [OpenAI's skill documentation](https://learn.chatgpt.com/docs/build-skills).
+Already installed? Check the project, user skills folder and `$CODEX_HOME/skills` (usually `~/.codex/skills`). Review local edits and back up your active copy outside skill discovery. Replace just that folder. Avoid duplicate installations. Open a fresh chat and restart Codex if needed. To roll back, restore the saved folder after checking for later edits. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)
+
+## Try it
+
+In a project you control, enter
+
+```text
+$prompt-audit
+```
+
+The default uses already available context plus at most two batches of targeted reads, six additional files and 12 KiB combined. These are instructions to the assistant. They cannot cap tokens or charges. The quick review skips subagents, automatic research, Git history, accounts and usage records. A partial review reports what it could not check.
+
+> Example finding · AGENTS.md line 18 calls `npm run check`. That script is missing. Confirm which tests are required before changing the command. Keep the release gate intact.
+
+## Commands
+
+Choose one mode for a specific question. You never need to run the whole list.
+
+### Six commands
+
+| Command | Use it when |
+| --- | --- |
+| `$prompt-audit project` | You want the same quick review as the bare command. Name a file or folder to narrow it. |
+| `$prompt-audit global` | The issue appears across projects and may come from personal instructions. |
+| `$prompt-audit full` | Personal and project instructions may conflict. This can require more context. |
+| `$prompt-audit usage` | You explicitly want a cross-project review of your own local session counters. Read [privacy](#privacy) first. |
+| `$prompt-audit verify` | You have matched before and after results, including retries, checks and overhead. |
+| `$prompt-audit benchmark` | You want fictional cases and offline scoring. Live model comparisons need a separate request. |
+
+### Advanced modes
+
+**Account and multi-project reviews may use substantial allowance.** Narrow the question first. These modes require an explicit request. The default budget for broad reviews is three sampled projects per platform and 12 external reads or UI interactions overall. A requested history inventory stops after three pages per list by default. A partial inventory can miss issues.
+
+| Command | Purpose |
+| --- | --- |
+| `$prompt-audit codex` | Inspect selected Codex clients, tools, projects and cloud configuration. |
+| `$prompt-audit chatgpt` | Check accessible ChatGPT settings, projects, memory and apps. |
+| `$prompt-audit efficiency` | Investigate duplicated work across platforms. |
+| `$prompt-audit ecosystem` | Compare workflows and handovers on both platforms. |
+| `$prompt-audit deep` | Assess evidence for up to 37 areas. Expect gaps. Coverage is separate from quality. |
+| `$prompt-audit changes` | Check for a usable local baseline first. Without one, stop. With one, focus on changed and unresolved evidence. |
+| `$prompt-audit test` | Exercise the decision logic on fictional inputs without querying accounts. |
+| `$prompt-audit performance` | Compare matched outcomes, acceptance, retries and costs using supplied observations. |
+
+For a first checkpoint, explicitly request a deep review and a private local save. Version 0.4.0 reads the existing v0.3.0 checkpoint format. Nothing runs on a schedule.
+
+## Did a change save usage?
+
+Compare equivalent tasks and quality checks before and after a change. Count the review, edits, validation, mistakes and retries once each. Check cached input separately. A lower token total can still cost more. [Calculate the net result locally](skills/prompt-audit/references/net.md) using complete observations. A clean audit with no change costs usage too. No savings are guaranteed.
 
 ## Privacy
 
-- Check the [skill instructions](skills/prompt-audit/SKILL.md) and [helper code](skills/prompt-audit/scripts) before use. You can download, install and use this skill with Codex.
-- The helpers have no upload step. Codex can send selected context and tool results to your configured model provider. Use only data you are allowed to process.
-- **Usage mode** reads local Codex session records and archives across projects in your profile. It reports aggregates. Skip this on a shared profile. For a private comparison, give `verify` only the counters and acceptance results you want compared.
-- Wider reviews may inspect settings, permissions, project lists, schedule metadata and conversation metadata within the requested scope. You can exclude sources. Missing access leaves a gap in the report.
-- Local session analysis requires your explicit permission. For a broader review, specify whether to include your own local history. Keep other people's records out of scope.
-- An optional [local checkpoint](skills/prompt-audit/references/deep.md) stores timestamps, evidence categories, counts and file fingerprints. Keep it private and outside the skill folder. Saving requires your permission. No recurring monitor is installed.
-- Global and dependency checks may inspect local instruction files, references, schedule definitions and Git history in scope. Installation does not change model defaults or permissions.
-- Tool activity can overlap. The report separates raw tokens, estimated credits and account limits. It cannot assign exact plan charges to a plugin or guarantee savings.
+- Inspect the [instructions](skills/prompt-audit/SKILL.md) and [helpers](skills/prompt-audit/scripts). Use only authorised data. Selected context and tool results can reach your configured model provider.
+- Local history analysis requires an explicit request. It can read session and archive records across projects in your profile. Skip it on shared profiles. For a private comparison, supply only anonymous measurements.
+- Broader modes may use available account settings, conversation metadata, project lists and Git history. Missing access limits coverage. Installation grants no account permissions.
+- Optional local checkpoints include timestamps, evidence categories, counts and file fingerprints. Keep them private and separate from the skill. Do not share logs, personal paths or live configuration in issues.
 
-## Troubleshooting
+## Verification
 
-**Skill already exists?** Check for an existing copy in `$CODEX_HOME/skills` (usually `~/.codex/skills`), your user skills folder and the project. Back up local edits before replacing a copy. Keep one installation.
+The quick review requires a Codex client with skill support. For the optional local helpers use trusted Python 3.11+ and Node.js 22+. The bundled helpers use the standard libraries. Git is optional for selected history checks.
 
-**Installer unavailable?** Use the manual steps above. If your organisation restricts local skills, check its policy.
-
-**No usage records?** Session formats and retention vary. Missing data means the audit cannot establish usage. Project checks still work.
-
-**Want to remove it?** Remove just the installed `prompt-audit` folder and restart Codex. No background tasks are installed.
-
-## For contributors
-
-From the repository root, run the offline checks with trusted local interpreters. These tests use temporary fictional data. The hard-link check needs a filesystem that supports hard links.
+From the extracted package root, run these checks on temporary fixtures. The file safety test requires local hard links. They never start a live model benchmark.
 
 ```text
 python -I -B skills/prompt-audit/scripts/review.py test test
 python -I -B tests/wide_test.py
 python -I -B tests/local_depth_test.py
 python -I -B tests/review_test.py
-node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs
+node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs tests/net.test.cjs
 ```
-
-When reporting a problem, include the command, operating system and a small fictional example. Keep real conversation logs, private paths and configuration files out of public issues.

@@ -131,6 +131,19 @@ class Validation(unittest.TestCase):
             self.assertTrue(B['run']('save',a,target)['saved'])
             self.assertEqual(saved.read_bytes(),old)
             self.assertEqual(len(list(target.iterdir())),2)
+    def test_status_never_collects_or_writes(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            folder=Path(tmp)/'new'
+            self.assertEqual(B['run']('status',folder=folder),{'status':'no_baseline'})
+            self.assertFalse(folder.exists())
+            B['run']('save',payload(),folder)
+            saved=next(folder.iterdir())
+            before=saved.read_bytes()
+            self.assertEqual(B['run']('status',folder=folder),{'status':'available'})
+            self.assertEqual([f.read_bytes() for f in folder.iterdir()],[before])
+            saved.write_bytes(b'{}')
+            with self.assertRaises(ValueError):B['run']('status',folder=folder)
+            self.assertEqual(saved.read_bytes(),b'{}')
     def test_baseline_rejects(self):
         for mode in ['partial','future','fixture','extra']:
             a=payload()

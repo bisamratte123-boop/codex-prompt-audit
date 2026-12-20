@@ -2,13 +2,25 @@
 
 Find conflicting instructions, check which settings apply across ChatGPT and Codex, and see where your evidence is incomplete. Start with a single project. Broader reviews use only the tools and access available to you.
 
-**New in v0.3.0** · Review 37 areas in depth, compare changes against a private local baseline, run offline tests and compare the cost of work that meets your quality requirements.
+**[Try v0.4.0-rc.1](https://github.com/bisamratte123-boop/codex-prompt-audit/releases/tag/v0.4.0-rc.1)** · [First-use benchmark](benchmarks/first-use.md) · [Method and answer key](benchmarks/method.md) · [Session data](benchmarks/trials.csv)
+
+In one controlled test with 20 requests, a simulated first-time user starting with Astra Xhigh for every request used **57.7% fewer estimated standard credits and 33.5% more tokens** after adopting model and instruction changes, including setup. All four setups passed 20/20. Model choice and cache reuse mattered most. With a common cache rate of 50%, the estimated reduction was 34.6%. These results apply to this workload. Installing the skill alone does not change your settings.
+
+**Stable v0.3.0** · Review 37 areas in depth, compare changes against a private local baseline, run offline tests and compare the cost of work that meets your quality requirements.
 
 **[Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.3.0.zip)** · [Commands](#commands) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting)
 
 ## Install with one prompt
 
-For a new installation, copy this into **Codex** on desktop, in the CLI or in your IDE. It installs the skill for your user account.
+For a new installation, choose **one** version and paste its prompt into Codex on desktop, in the CLI or in your IDE. Both install for your user account.
+
+**Release candidate v0.4.0-rc.1** · Try the narrower default review and net usage calculator.
+
+```text
+Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.4.0-rc.1/skills/prompt-audit
+```
+
+**Stable v0.3.0**
 
 ```text
 Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.3.0/skills/prompt-audit

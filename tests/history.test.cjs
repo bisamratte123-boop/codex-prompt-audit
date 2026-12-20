@@ -15,7 +15,16 @@ test('broken inventories cannot imply an empty account',async()=>{
   }
 });
 test('a defeated cursor guard cannot make an unbounded query',async()=>{
-  let pages=0;const r=await run(()=>({threads:[],nextCursor:String(++pages)}));assert.equal(r.problem,'limit');assert.equal(pages,100);
+  let pages=0;const r=await run(()=>({threads:[],nextCursor:String(++pages)}));assert.equal(r.problem,'limit');assert.equal(pages,3);assert.equal(r.exhausted,false);
+});
+test('only a valid explicit budget can widen a history sample',async()=>{
+  let calls=0;
+  const sample=n=>countHistory('codex',true,()=>({threads:[],nextCursor:String(++calls)}),1000,2000,n);
+  for(const n of [0,-1,1.2,'10',null,101,Infinity])await assert.rejects(sample(n));
+  assert.equal(calls,0);
+  assert.equal((await sample(5)).pages,5);
+  assert.equal((await sample(100)).pages,100);
+  assert.equal(calls,105);
 });
 test('inactive or unrecognised time is never counted as recent',async()=>{
   const r=await run(()=>({threads:[{id:'empty'},{updatedAt:1}],nextCursor:null}));

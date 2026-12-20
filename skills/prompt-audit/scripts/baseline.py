@@ -3,7 +3,7 @@ import sys, os, json, stat, runpy, re
 from pathlib import Path
 R=runpy.run_path(str(Path(__file__).with_name("review.py")))
 require=R["require"]
-V="0.3.0"
+V="0.3.0"  # Checkpoint schema. Preserve existing files across skill updates.
 def storage():
     return Path.home()/"Documents"/"Codex"/"Workspace Care"/"Prompt-Audit" if os.name=="nt" else Path.home()/".local"/"state"/"prompt-audit"
 
@@ -70,8 +70,9 @@ def compare(a,b):
         ret["stableFileEvidence"]=[]
     return ret
 
-def run(action,payload,folder=None):
-    current=make(payload)
+def run(action,payload=None,folder=None):
+    require(action in ("status","changes","save"))
+    current=None if action=="status" else make(payload)
     folder=folder or storage()
     require(folder.is_absolute() and not str(folder).startswith(("\\\\","//")))
     for part in [*reversed(folder.parents),folder]:
@@ -88,6 +89,7 @@ def run(action,payload,folder=None):
             old=R["parse"](stream.read(262145))
         validate(old)
         require(f.name==filename(old))
+        if action=="status":return {"status":"available"}
         result=compare(old,current)
     else:result={"status":"no_baseline"}
     if action=="save":
@@ -109,7 +111,8 @@ def filename(obj):
 
 if __name__=="__main__":
     try:
-        require(len(sys.argv)==2 and sys.argv[1] in ("save","changes"))
-        print(json.dumps(run(sys.argv[1],R["parse"](sys.stdin.buffer.read(262145))),separators=(",",":")))
+        require(len(sys.argv)==2 and sys.argv[1] in ("status","save","changes"))
+        payload=None if sys.argv[1]=="status" else R["parse"](sys.stdin.buffer.read(262145))
+        print(json.dumps(run(sys.argv[1],payload),separators=(",",":")))
     except Exception:
         sys.exit("Checkpoint rejected. Check timestamp ordering, schema, path and file safety.")

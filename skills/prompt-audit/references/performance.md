@@ -1,5 +1,7 @@
 # Performance evaluation (local and offline)
 
+For net savings after audit, implementation and validation overhead, follow [net usage](net.md). Gross differences alone cannot support a savings claim.
+
 Use the [standalone helper](../scripts/performance.cjs) for an explicitly scoped before/after or cross-platform comparison of matched results. It reads one anonymous JSON document from standard input and prints an aggregate JSON report. It does not access any account, sessions, external API or project files, and does not start benchmark runs.
 
 ```

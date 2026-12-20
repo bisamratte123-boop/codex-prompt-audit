@@ -4,7 +4,7 @@
 
 Use the account usage tool once for current limits when available. Keep only used percent, window length and reset time. Use the relevant bucket and local timezone. A rate limit is account-wide. Never expose account identifiers or assume meters apply to one machine.
 
-For an explicitly local or general personal usage audit, run the bundled Node helper from the skill folder. It has no dependencies, network or writes. Use the default trailing 24 hours or the requested interval. Timestamps require a zone. Start is inclusive and end exclusive.
+Only for an explicit request to analyse the user’s own local session history, after explaining the cross-project scope and excluding shared profiles, run the bundled Node helper from the skill folder. It has no dependencies, network or writes. Use the default trailing 24 hours or the requested interval. Timestamps require a zone. Start is inclusive and end exclusive.
 
 ```
 node scripts/usage.cjs --brief
@@ -33,6 +33,8 @@ The activity table counts unique completed item IDs per interval including failu
 ## Verify
 
 Use the actual change time and comparable before/after evidence. For logged work use the split option. For ephemeral runs use their returned counters separately. Do not run extra paid tasks, repeat live actions or change settings during an audit. Use the same task, relevant inputs, acceptance checks and permission boundaries on both sides. Account for model, speed, cache warmth, extra calls, failures, rework and elapsed time. Compare per completed and accepted task. Different workloads or missing evidence are inconclusive.
+
+Include the audit itself, applying and validating any change, unsuccessful attempts and follow-up work in net comparisons. For a measured comparison use [net usage](net.md). Without these costs report only gross differences.
 
 Check correctness, completeness, safety and required verification independently of spend. Report regressions first even if cheaper. Recommend escalating or reverting the affected task class if quality falls. Claim an improvement only for the measured scope when acceptance passes and comparable usage falls. Distinguish a small synthetic test, a constant-token price comparison, and evidence from ordinary work. Leave a concise comparison in chat with the dates, method, quality checks, limits and next check.
 

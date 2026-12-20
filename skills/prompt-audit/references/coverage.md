@@ -1,25 +1,36 @@
-# Coverage check
+# Evidence and coverage
 
-Use [coverage.py](../scripts/coverage.py) from the skill folder for wide reviews. Run `python -I -B scripts/coverage.py plan <mode>` to get the areas, then send anonymous counts on stdin to `python -I -B scripts/coverage.py check <mode>`. Replace the mode with chatgpt, codex, ecosystem or efficiency. Do not write source records to disk. Example for a limited review in PowerShell
+Run `python -I -B scripts/review.py plan <mode>` from a trusted installation for the exact criteria. Send one anonymous JSON object to `python -I -B scripts/review.py check <mode>` on stdin. The [review helper](../scripts/review.py) uses the original [mode definitions](../scripts/coverage.py). The v0.2 check command remains available for legacy count-only inputs. Never infer content review from a v0.2 inventory.
 
+## Recording a review
+
+Use UTC at second precision, real observation time and one consistent unit per question. Collect one row per applicable area. For example, this fictional review covered all projects, a planned sample of their instructions and a blocked grants check. All omitted areas remain partial.
+
+```json
+{"asOf":"2026-01-01T10:00:00Z","kind":"fixture","records":{
+ "chatProjects":{"source":"tool","done":8,"total":8,"checks":["enumerated","deduplicated","memoryMode"]},
+ "projectRules":{"source":"ui","done":4,"total":8,"checks":["fieldsRead","meaningCompared","overrides"],"sample":{"method":"stratified","prior":true,"strata":2,"covered":2,"reviewed":true}},
+ "grants":{"reason":"permission"}
+}}
 ```
-'{"chatProjects":["tool","inventory",3,3],"projectRules":["ui","sample",1,3],"memoryControls":["ui","review",1,1]}' | python -I -B scripts/coverage.py check chatgpt
-```
 
-Each key has [evidence source, depth, inspected, known total]. Use one consistent unit per area, e.g. projects, enabled schedules, permission sets, controls or explicitly defined tests. Use project counts for projectRules, projectSources and nestedRules, including inspected empty fields. A missing total is null. A missing row is unknown. Do not include identifiers, notes, URLs, paths or configuration. If several sources contribute, use the principal one and identify corroboration in the report.
+Use live for direct observations and fixture for simulations. Keep them separate. Sources are tool, ui, file, counter and provided. A supplied snapshot alone cannot verify current account state. Use the principal source and describe corroboration briefly. The script rejects unknown keys, invalid counts, mismatched project totals and out-of-scope evidence. Project sources and rules count inspected projects including confirmed empty panels. Nested rules count roots. Never pass names, raw text, URLs, logs, account data, IDs or credentials.
 
-- **tool, ui, file, counter, provided** indicate direct authenticated metadata, visible controls, scoped local files, measured usage or supplied evidence respectively. Supplied snapshots cannot establish live state.
-- **review** means the stated question was substantively checked. **inventory** means discovery or mechanical inspection only. **sample** includes any incomplete coverage, unresolved interpretation, unsupported controls or unverified mapping even if all items were counted.
-- **absent** requires an authoritative complete empty inventory in scope. **na** needs directly verified non-applicability. Both take two zeroes and a reason in the report. Do not use either for access failures, missing features of an interface or mere silence. A missing meter or incomplete stream is unknown.
-- The checker verifies scope, counts and selected dependencies. It rejects malformed or out-of-scope evidence. It cannot verify the truth of evidence or the safety of a setting. A completed check may contain a serious finding. Every partial, absent, inapplicable or unknown item needs a short reason. Never convert coverage counts to a quality score.
+Only list criteria actually checked across the declared units. Use the intersection for uneven detail and describe exceptions. Set total to null if the denominator is unknown. Optional issues is a count of distinct findings against the area. A checked control can have a problem. An unknown control is never a successful test. The helper validates consistency, not truth. Verify observations against the owning sources. The status of every item must be defensible.
 
-If Python is unavailable, apply those same rules manually to the relevant groups below. Include shared areas once. The efficiency subset is chatHistory, chatQuality, localUsage, runtime, schedules, runs, plan, meter, overlap, routing and outcomes.
-
-| Group | Areas |
+| Status | Evidence required |
 |---|---|
-| ChatGPT | personalization, memoryControls, memoryReview, work, dot, chatProjects, projectRules, projectSources, gpts, chatHistory, chatQuality |
-| Codex | localDefaults, runtime, localGuidance, localProjects, nestedRules, skills, agents, hooks, mcp, localSchedules, localUsage, cloudEnvironments, cloudRules, clients |
-| Shared | plugins, grants, schedules, runs, dataControls, sharing, plan, meter |
-| Ecosystem comparisons | overlap, transfers, routing, outcomes |
+| verified | All criteria, all declared units and necessary inventories checked. An authoritative zero can be recorded with absence complete_empty, source, done 0 and total 0. |
+| sampled | Predefined eligible population and selection, at least two reviewed examples, full rubric, all intended strata represented and limits disclosed. Never imply population-wide certainty. |
+| partial | Some criteria are missing, unknown denominator, incomplete collection, a convenience sample, unverified source or unresolved dependency. |
+| awaiting | A run, acceptance, comparable task or measurement has yet to be observed. |
+| blocked | A concrete permission, client, access or history limitation remains after a safe fallback. |
+| not_applicable | Direct evidence establishes non-applicability. Use absence inapplicable or retired_confirmed for a confirmed retired GPT, with direct source and zero counts. Missing menus never suffice. |
 
-Preserve any additional relevant feature or exclusion in the narrative, including product changes since this list was written. For disputed results, identify which source would resolve the difference. No run can establish the contents of private platform internals.
+For samples, declare the population, decision to be tested, selection method and quality criteria **before** looking at results. Choose random, systematic, stratified or paired. Include failures and hard cases. For a single stratum use strata and covered equal to 1. The reviewed flag means the planned review was completed. A tiny or biased sample may still be inadequate. Label it sample_only. Limit any inference to the population and period tested. Explicitly matched work can be assessed without inspecting all historical chats. Quality and cost remain separate.
+
+Use a fixed reason when a check cannot finish. Blockers are no_access, unsupported, permission, unavailable_client, retired_unconfirmed and unavailable_history. Awaiting reasons are no_pair, not_yet_run, no_acceptance, missing_measurement, unreconciled, missing_snapshot and no_delivery_record. Partial reasons are sample_only, limited_scope, missing_detail, conflict, scan_limit, stale and incomplete_list. State the concrete reason and next evidence in the final report. An interrupted review must not be described as complete. Never report a single health percentage.
+
+## Manual fallback
+
+If Python is unavailable, follow the same decision rules using SPEC and DEPEND in the trusted review helper. Report the manual fallback. If a scripted test, save or comparison was requested, disclose that it did not run. No custom shell fallback may weaken validation. Include any additional material feature outside the 37 questions in the narrative.

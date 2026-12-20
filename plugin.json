@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prompt-audit",
-  "version": "0.2.0",
-  "description": "Review ChatGPT and Codex settings, projects, automations, permissions, usage and quality with explicit coverage gaps."
+  "version": "0.3.0",
+  "description": "Review 37 areas across ChatGPT and Codex, compare private local baselines and test whether performance changes preserve quality."
 }

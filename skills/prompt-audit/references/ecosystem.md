@@ -2,11 +2,12 @@
 
 ## Choose scope and collect once
 
-Use `python -I -B scripts/coverage.py plan ecosystem` with the chosen wide mode. Python 3.11+ is optional. On desktop, discover the bundled Python executable with load_workspace_dependencies if available. A WindowsApps alias may not start Python. Use the returned absolute executable path with PowerShell's call operator. The [coverage guide](coverage.md) gives the manual fallback, evidence types and final check. Plan before collecting. Respect any user restriction even if it leaves gaps.
+Use `python -I -B scripts/review.py plan <mode>` with the chosen mode. On desktop, discover Python 3.11+ with load_workspace_dependencies if available. A WindowsApps alias may not start Python. Use the returned absolute executable path with PowerShell's call operator. Read [coverage](coverage.md) before collecting. Respect any user restriction even if it leaves gaps.
 
 - **chatgpt** uses [ChatGPT checks](chatgpt.md) and shared checks below. Do not open local Codex files, sessions or Codex thread metadata.
 - **codex** uses [Codex checks](codex.md) and shared checks for Codex. Do not inspect private ChatGPT chats, personalization or project contents.
 - **ecosystem** does both, then compares them. Run shared checks once. Match environments by verified host and project references. If the signed-in contexts cannot be matched safely, separate the results.
+- **deep** and **changes** use this same ecosystem scope, plus [deeper collection and incremental checks](deep.md). Prefer deep when asked to investigate all 37 areas thoroughly. Changes starts from a prior checkpoint and always refreshes service evidence. Do not assume one exists.
 - **efficiency** uses only conversation metadata, runtime, schedules and runs, local counters, plan, meter and outcome comparisons below. Do not collect memory, instruction bodies or unrelated project files.
 
 Discover current read-only tools by capability at run time. Prefer first-party inventory, then visible controls in an already authenticated UI, then user-designated redacted evidence. Use current official pages to interpret a control. Documentation, a permission grant or an installed tool alone cannot verify account state. Do not use cookies, private endpoints, hidden page state, bulk exports, raw logs or account databases. No external data searches for private values. Do not open financial, credential, trusted-contact or recovery details. Respect permission checks, including requirements to name a specific plugin. If login, scope or a read-only route is missing, record the exact gap and continue independent checks.
@@ -22,7 +23,7 @@ Keep only counts, categories and anonymous ordinals in the working result. Proce
 
 ## Compare workflows
 
-For the paired modes, sample up to 50 active-list and 50 archived-list entries per selected surface using list_threads in history mode where available. Filter by requested period using timestamp semantics, identify Chat vs Work where exposed and separate origin, project association, recorded model/effort and unknowns. Deduplicate within source. Discard titles and summaries. Disclose page limits. Do not use read_thread for bulk review. For quality use only expressly supplied or selected examples, with sensitive details omitted. Never infer rework, tokens or savings from conversation counts.
+Use list_threads in history mode where available. For standard reviews sample up to 50 active-list and 50 archived-list entries per selected surface. For deep or changes follow [paginated collection](deep.md). Filter by requested period using timestamp semantics, identify Chat vs Work where exposed and separate origin, project association, recorded model/effort and unknowns. Deduplicate within source. Discard titles and summaries. Disclose page limits. Do not use read_thread for bulk review. For quality use only expressly supplied or selected examples, with sensitive details omitted. Never infer rework, tokens or savings from conversation counts.
 
 For Codex counters use [usage and quality](usage.md) once if in scope. Default to the preceding 24 hours ending before this audit. Compare independent streams over identical boundaries. Do not force a reconciliation. Check local defaults against recorded activity, elapsed time and branch fan-out. Separate model routing guidance from what a live chat actually selected.
 

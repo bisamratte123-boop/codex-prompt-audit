@@ -20,6 +20,8 @@ Start with --brief before any date flags. Meter rows show used percent, minutes,
 
 ## Attribution
 
+The `pairing` field cross-checks record and snapshot counts by thread and identical input, cached input and output. Pre-compression records are accounted separately. Matching totals with mismatched individual records remain partial. Equal counts can coincide, so use this only as a consistency check. Recheck the same historical interval after an archive or client change. Earlier records that disappear must remain a coverage gap even when the remaining period balances.
+
 Use `reconciliation` as a consistency check. Its residual is response records minus ordinary snapshots minus pre-compaction records, in order of count, total input including cache, cached input and output. Negative values mean more in the snapshot comparison. This differs from the uncached-input columns of the brief rows. A difference is unresolved until independently explained. Missing streams are unavailable. Partial means coverage or timing limits remain. Balanced means arithmetic agreement for observed counters only. None of these states establishes complete account coverage, causal attribution or billing. Avoid claiming exact savings when a comparison has unresolved gaps.
 
 When a split falls mid-turn, delayedAcrossSplit in the later interval counts candidate snapshot matches with an earlier record in the same thread using identical input, cache, output and total. Report the delay and use one time basis consistently. Verify reconciliation across the combined interval. Never silently shift an event to improve a result.

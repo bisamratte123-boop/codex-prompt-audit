@@ -2,16 +2,16 @@
 
 Find conflicting instructions, check which settings apply across ChatGPT and Codex, and see where your evidence is incomplete. Start with a single project. Broader reviews use only the tools and access available to you.
 
-**New in v0.2.0** · Choose a ChatGPT, Codex or combined review, or focus on how much work each workflow takes. The report identifies unverified areas and distinguishes them from findings.
+**New in v0.3.0** · Review 37 areas in depth, compare changes against a private local baseline, run offline tests and compare the cost of work that meets your quality requirements.
 
-**[Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.2.0.zip)** · [Commands](#commands) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting)
+**[Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.3.0.zip)** · [Commands](#commands) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting)
 
 ## Install with one prompt
 
 For a new installation, copy this into **Codex** on desktop, in the CLI or in your IDE. It installs the skill for your user account.
 
 ```text
-Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.2.0/skills/prompt-audit
+Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.3.0/skills/prompt-audit
 ```
 
 Approve the download if prompted. Open a new chat in a project you control. If the skill is missing, restart Codex.
@@ -55,6 +55,17 @@ These original modes are available in every version.
 | `$prompt-audit ecosystem` | Compare both platforms and check for duplicate work and gaps in handovers. |
 | `$prompt-audit efficiency` | Compare workload, retries, tools and outcomes across platforms. |
 
+### In-depth reviews and tests
+
+| Paste into Codex | What you get |
+| --- | --- |
+| `$prompt-audit deep` | Review all 37 areas and see which checks were verified, sampled, partial, awaiting evidence, blocked or inapplicable. |
+| `$prompt-audit changes` | Compare current evidence with your latest local baseline. Recheck unresolved issues. |
+| `$prompt-audit test` | Check the review logic on fictional examples without querying your accounts. |
+| `$prompt-audit performance` | Compare matched tasks using cost, acceptance, retries, rework and required checks. |
+
+For a first baseline, ask Codex to run `$prompt-audit deep` and save a private local checkpoint. Future comparisons are read-only unless you request another save. A coverage count tells you how much the audit could verify. It does not rate the health of your setup.
+
 Need a narrower check? Add a sentence after the command.
 
 ```text
@@ -71,7 +82,7 @@ Which instructions cause duplicate work? Keep every required safety and quality 
 
 ## Install manually
 
-1. [Download v0.2.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.2.0.zip) and extract it.
+1. [Download v0.3.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.3.0.zip) and extract it.
 2. Open the extracted repository, then open `skills`. Copy the **entire** `prompt-audit` folder to **one** of the locations below.
 3. Make sure `SKILL.md` sits directly inside `prompt-audit`. Open a new Codex chat.
 
@@ -90,6 +101,7 @@ Create missing parent folders if needed. See [OpenAI's skill documentation](http
 - **Usage mode** reads local Codex session records and archives across projects in your profile. It reports aggregates. Skip this on a shared profile. For a private comparison, give `verify` only the counters and acceptance results you want compared.
 - Wider reviews may inspect settings, permissions, project lists, schedule metadata and conversation metadata within the requested scope. You can exclude sources. Missing access leaves a gap in the report.
 - Local session analysis requires your explicit permission. For a broader review, specify whether to include your own local history. Keep other people's records out of scope.
+- An optional [local checkpoint](skills/prompt-audit/references/deep.md) stores timestamps, evidence categories, counts and file fingerprints. Keep it private and outside the skill folder. Saving requires your permission. No recurring monitor is installed.
 - Global and dependency checks may inspect local instruction files, references, schedule definitions and Git history in scope. Installation does not change model defaults or permissions.
 - Tool activity can overlap. The report separates raw tokens, estimated credits and account limits. It cannot assign exact plan charges to a plugin or guarantee savings.
 
@@ -108,8 +120,11 @@ Create missing parent folders if needed. See [OpenAI's skill documentation](http
 From the repository root, run the offline checks with trusted local interpreters. These tests use temporary fictional data. The hard-link check needs a filesystem that supports hard links.
 
 ```text
-node --test tests/smoke.test.cjs tests/streams.test.cjs
+python -I -B skills/prompt-audit/scripts/review.py test test
 python -I -B tests/wide_test.py
+python -I -B tests/local_depth_test.py
+python -I -B tests/review_test.py
+node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs
 ```
 
 When reporting a problem, include the command, operating system and a small fictional example. Keep real conversation logs, private paths and configuration files out of public issues.

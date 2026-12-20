@@ -96,6 +96,7 @@ function minuteCounts(e){
 async function audit(home,windows){
   for(const w of windows){
     w.activity=activity.state();
+    w.pairing=new Map();
     w.crossings={matches:0,input:0,cached:0,output:0,maxDelayMs:0};
   }
   const info={filesScanned:0,older:0,unknownTail:0,skippedLinks:0,unreadable:0,malformed:0};
@@ -128,7 +129,12 @@ async function audit(home,windows){
           }
           if(a.type==='turn_context'){model=safeModel(v.model);effort=safeEffort(v.effort);continue;}
           const stamp=Date.parse(a.timestamp),bi=windows.findIndex(z=>stamp>=z.from&&stamp<z.to);
-          if(bi!==-1)activity.take(windows[bi].activity,history[bi],a,id);
+          if(bi!==-1){
+            const window=windows[bi],ctx=history[bi],last=ctx.last;
+            activity.take(window.activity,ctx,a,id);
+            if(a.type==='token_usage_record' && ctx.last)track(window,id,ctx.last,1);
+            if(a.type==='compacted' && last)track(window,id,last,-1);
+          }
           if(a.type==='token_usage_record')recent=v.thread_id===id?{bi,stamp,u:v.usage}:null;
           if(a.type==='compacted'||(a.type==='event_msg'&&['task_started','turn_aborted','task_complete'].includes(v.type)))recent=null;
           if(a.type!=='event_msg'||v.type!=='token_count'||!v.info)continue;
@@ -144,6 +150,7 @@ async function audit(home,windows){
           const key=JSON.stringify([id,t,total]);
           if(seen.has(key)){w.repeats++;continue;}
           seen.add(key);
+          track(w,id,{input:b.input_tokens,cached:b.cached_input_tokens,output:b.output_tokens},-1);
           if(recent&&recent.bi>=0&&recent.bi<bi&&recent.stamp<=t&&
              ['input_tokens','cached_input_tokens','output_tokens','total_tokens'].every(k=>recent.u?.[k]===b[k])){
             w.crossings.matches++;w.crossings.input+=b.input_tokens;w.crossings.cached+=b.cached_input_tokens;
@@ -162,16 +169,30 @@ async function audit(home,windows){
   }
   return {coverage:info,windows:windows.map(w=>{
     const out=format(w,parents);
+    out.pairing=unpaired(w.pairing);
     out.reconciliation=reconcile(out,info);
     return out;
   })};
+}
+// Multiset by thread and exact counts. No content, identifiers or hashes in the output.
+// Repeated equal sizes can match by coincidence. A match only supports consistency.
+function track(w,owner,b,sign){
+  const key=JSON.stringify([owner,b.input,b.cached,b.output]);
+  const delta=(w.pairing.get(key)??0)+sign;
+  if(delta)w.pairing.set(key,delta);else w.pairing.delete(key);
+}
+function unpaired(m){
+  const result={recordOnly:0,snapshotOnly:0};
+  for(const d of m.values())if(d>0)result.recordOnly+=d;else result.snapshotOnly-=d;
+  return result;
 }
 // The streams overlap. Compare only, never combine them into a cost.
 function reconcile(w,info){
   const a=w.activity,r=a.responseRecords,c=a.recordsBeforeCompaction;
   const incomplete=!!(info.unknownTail||info.skippedLinks||info.unreadable||info.malformed||
     w.invalidCounters||w.cumulativeMismatches||a.snapshotDisagreements||a.invalid||
-    w.delayedAcrossSplit.matches||a.compactionEvents!==c.responses);
+    w.delayedAcrossSplit.matches||a.compactionEvents!==c.responses||
+    w.pairing?.recordOnly||w.pairing?.snapshotOnly);
   if(!r.responses||!w.calls)return {status:'unavailable',incomplete:true};
   const residual=[r.responses-w.calls-c.responses,...['input','cached','output'].map(k=>r[k]-w[k]-c[k])];
   const valid=residual.every(Number.isSafeInteger);
@@ -190,7 +211,7 @@ function brief(r){
         compactions:a.compactionEvents,unassociated:pack(a.withoutPriorTool),repeats:w.repeatedSnapshots,recordDuplicates:a.duplicates,
         gaps:w.cumulativeMismatches,conflicts:a.snapshotDisagreements,invalid:w.invalidCounters+a.invalid,
         extraIdenticalShell:a.extraIdenticalExecutions,activity:Object.fromEntries(Object.entries(a.overlappingNextResponses).map(([k,v])=>[k,[v.events,v.failed,v.responses]])),
-        reconciliation:w.reconciliation,delayedAcrossSplit:w.delayedAcrossSplit,meters:[mark(w.meterFirst),mark(w.meterLast)]};
+        pairing:w.pairing,reconciliation:w.reconciliation,delayedAcrossSplit:w.delayedAcrossSplit,meters:[mark(w.meterFirst),mark(w.meterLast)]};
     })};
 }
 module.exports={audit,bins,brief,reconcile};

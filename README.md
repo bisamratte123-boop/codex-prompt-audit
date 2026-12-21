@@ -1,8 +1,10 @@
 # Prompt Audit for Codex
 
-**v0.5.0 · Stable** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
+**Free for personal and business use** · [Licence](LICENSE) · **v0.5.0** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
 
 Find conflicting instructions, stale commands and rules that make Codex repeat work. The default review checks one project, suggests up to three changes and leaves your files alone.
+
+**Example:** Your root instructions require a full test run after every edit. A nested rule says to check links only for documentation changes. Prompt Audit flags the conflict, shows where both rules apply and suggests how to clarify which checks are mandatory. You decide whether to make the edit.
 
 ## Install with one prompt
 
@@ -116,3 +118,13 @@ python -I -B tests/review_test.py
 python -I -B tests/scope_test.py
 node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs tests/performance.test.cjs tests/pairing.test.cjs tests/net.test.cjs tests/efficiency.test.cjs
 ```
+
+## Free use and redistribution
+
+You can use Prompt Audit for free, including at work and for paid client audits. You can also modify it and share it for free under the [Free Use Licence](LICENSE). Include the licence and identify changes when sharing a copy, including copies from older release archives.
+
+This is source-available software. Selling the skill, bundling it in a paid product or charging for access to it requires separate written permission from the copyright holder. The licence covers v0.5.0 and earlier releases. No purchase is required to use this GitHub version.
+
+## Share a result
+
+Did an audit change how much work Codex did? Open a [GitHub issue](https://github.com/bisamratte123-boop/codex-prompt-audit/issues) with a small fictional example or anonymised summary. Include the skill version, the rule you changed, which checks passed and whether usage rose or fell. Mention any changes in model or task difficulty. Reports of no improvement are useful too. Omit logs, secrets, private paths and customer data.

@@ -1,6 +1,6 @@
 # Prompt Audit for Codex
 
-**Free for personal and business use** · [Licence](LICENSE) · **v0.5.0** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
+**Free for personal and business use** · [Licence](LICENSE) · **v0.5.0** · [Download ZIP](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/a0f993ee9b5125551191cf7736430fbc1269c2c8.zip) · [Commands](#commands) · [Benchmark](benchmarks/first-use.md) · [Privacy](#privacy) · [Verification](#verification)
 
 Find conflicting instructions, stale commands and rules that make Codex repeat work. The default review checks one project, suggests up to three changes and leaves your files alone.
 
@@ -11,12 +11,12 @@ Find conflicting instructions, stale commands and rules that make Codex repeat w
 For a fresh installation, review the [skill files](skills/prompt-audit) and paste this into Codex.
 
 ```text
-Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/v0.5.0/skills/prompt-audit
+Use $skill-installer to install https://github.com/bisamratte123-boop/codex-prompt-audit/tree/a0f993ee9b5125551191cf7736430fbc1269c2c8/skills/prompt-audit
 ```
 
 Approve the download if prompted. Open a new chat in a project you control and enter `$prompt-audit project`. Restart Codex if the skill does not appear.
 
-**Upgrading an existing installation?** Back up any local edits outside the skill folders. [Download v0.5.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/refs/tags/v0.5.0.zip) and replace only the existing `prompt-audit` folder with the one under `skills`. Keep one active copy. See [manual installation](#install-manually).
+**Upgrading an existing installation?** Back up any local edits outside the skill folders. [Download v0.5.0](https://github.com/bisamratte123-boop/codex-prompt-audit/archive/a0f993ee9b5125551191cf7736430fbc1269c2c8.zip) and replace only the existing `prompt-audit` folder with the one under `skills`. Keep one active copy. See [manual installation](#install-manually).
 
 ## What changed in v0.5.0
 
@@ -121,7 +121,7 @@ node --test tests/smoke.test.cjs tests/streams.test.cjs tests/history.test.cjs t
 
 ## Free use and redistribution
 
-You can use Prompt Audit for free, including at work and for paid client audits. You can also modify it and share it for free under the [Free Use Licence](LICENSE). Include the licence and identify changes when sharing a copy, including copies from older release archives.
+You can use Prompt Audit for free, including at work and for paid client audits. You can also modify it and share it for free under the [Free Use Licence](LICENSE). Include the licence and identify changes when sharing a copy, including copies from older release archives. Those archives predate the licence, so include a copy of the licence linked here when sharing them.
 
 This is source-available software. Selling the skill, bundling it in a paid product or charging for access to it requires separate written permission from the copyright holder. The licence covers v0.5.0 and earlier releases. No purchase is required to use this GitHub version.
 
